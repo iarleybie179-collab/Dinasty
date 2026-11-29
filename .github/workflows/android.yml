@@ -42,9 +42,13 @@ jobs:
         run: npm install @capacitor/core @capacitor/cli @capacitor/android --legacy-peer-deps
 
       - name: Criar projeto Android
-        run: |
-          echo '{"appId":"com.iarley.meujogo","appName":"MeuJogo","webDir":"www"}' > capacitor.config.json
-          npx cap add android
+   run: |
+    echo '{"appId":"com.iarley.meujogo","appName":"MeuJogo","webDir":"www"}' > capacitor.config.json
+    if [ ! -d android ]; then
+      npx cap add android
+    else
+      echo "Projeto Android já existe, continuando..."
+    fi
 
       - name: Sincronizar Android
         run: npx cap sync android
